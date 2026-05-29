@@ -1,0 +1,44 @@
+# Copy to `config.yaml` and edit. Structure only — secrets go in `.env`
+# and are referenced here by environment-variable NAME (api_id_env, etc.).
+
+app:
+  log_level: INFO
+  dry_run: false        # true = never send; just log intended actions
+  control_chat: null    # optional chat id/@username to receive operator notifications
+
+defaults:
+  flood_sleep_threshold: 60   # short FloodWaits (<= this) auto-sleep; longer ones surface
+  min_reply_delay: 8          # seconds; human-like jitter floor before replying
+  max_reply_delay: 40         # jitter ceiling
+  stagger_seconds: 15         # extra spacing per account index (avoid simultaneous bursts)
+  max_sends_per_hour: 20      # per-account send cap (token bucket)
+  chat_cooldown: 300          # min seconds between two replies to the same chat (per account)
+  use_typing_action: true     # show "typing..." before sending
+
+accounts:
+  - name: alice
+    api_id_env: ALICE_API_ID
+    api_hash_env: ALICE_API_HASH
+    session: sessions/alice       # SQLite file path (relative to userbot_manager/)
+    # string_session_env: ALICE_SESSION   # alternative to a session file
+    phone: "+10000000000"         # used ONLY by `login.py` for first-run auth
+    proxy: null                   # e.g. {type: socks5, addr: host, port: 1080, username: u, password: p}
+    persona: aggressive           # free-form tag responders use to vary output
+
+  - name: bob
+    api_id_env: BOB_API_ID
+    api_hash_env: BOB_API_HASH
+    session: sessions/bob
+    phone: "+10000000001"
+    proxy: null
+    persona: cautious
+
+rules:
+  - name: football_predictions
+    trigger:
+      type: keyword
+      any: [match, "vs", "kick off", lineup, fixture, "full time", "full-time"]
+    responder:
+      type: football_prediction
+    chats: ["@your_sports_channel"]   # channels to listen on
+    enabled: true

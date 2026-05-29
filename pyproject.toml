@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "userbot-manager"
+version = "0.1.0"
+description = "Manage multiple Telegram userbots that reply to (semantic) channel triggers, with an anti-ban safety layer."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = [
+    "Telethon>=1.40,<2",
+    "PyYAML>=6.0",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+userbot-manager = "userbot_manager.__main__:main"
+
+[tool.setuptools]
+packages = ["userbot_manager", "userbot_manager.triggers"]

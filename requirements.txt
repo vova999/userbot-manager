@@ -1,0 +1,6 @@
+# Runtime dependencies.
+# Telethon v1 line (this project targets v1 / layer 225). See README for the
+# exact build (codeberg.org/Lonami/Telethon @ v1) if you need the latest layer.
+Telethon>=1.40,<2
+PyYAML>=6.0
+python-dotenv>=1.0

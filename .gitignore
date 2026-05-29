@@ -1,0 +1,18 @@
+# Secrets and local config
+.env
+userbot_manager/config.yaml
+
+# Telegram session files
+*.session
+*.session-journal
+userbot_manager/sessions/*.session
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
